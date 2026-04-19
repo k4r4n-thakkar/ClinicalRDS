@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-rds"
+version = "0.1.0"
+description = "Clinical data transformation prototype (ADT v2 first)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "hl7apy>=1.3.5",
+  "pydantic>=2.5",
+  "pydantic-settings>=2.0",
+  "sqlalchemy>=2.0",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"clinical_rds.portal" = ["templates/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

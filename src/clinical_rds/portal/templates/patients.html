@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;font-size:1rem;">Patients</h2>
+  {% if not patients %}
+  <p class="muted">No patients yet. Ingest ADT messages with <code>python -m clinical_rds load</code>.</p>
+  {% else %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Primary ID</th>
+        <th>Name</th>
+        <th>DOB</th>
+        <th>Sex</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in patients %}
+      <tr>
+        <td><a class="row-link" href="/patients/{{ p.id }}">{{ p.id }}</a></td>
+        <td>{{ p.primary_id }}</td>
+        <td>{{ p.family_name or "—" }}, {{ p.given_name or "—" }}</td>
+        <td>{{ p.birth_date or "—" }}</td>
+        <td>{{ p.administrative_sex or "—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

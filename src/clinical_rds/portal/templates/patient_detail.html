@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <p class="muted"><a class="row-link" href="/patients">← Patients</a></p>
+  <h2 style="margin-top:0;font-size:1rem;">{{ patient.family_name or "—" }}, {{ patient.given_name or "—" }}</h2>
+  <p>
+    <strong>Primary ID:</strong> {{ patient.primary_id }}
+    {% if patient.assigning_authority %}<span class="muted">({{ patient.assigning_authority }})</span>{% endif %}
+  </p>
+  <p><strong>DOB:</strong> {{ patient.birth_date or "—" }} · <strong>Sex:</strong> {{ patient.administrative_sex or "—" }}</p>
+</div>
+<div class="card">
+  <h3 style="margin-top:0;font-size:0.9375rem;">Encounters</h3>
+  {% if not encounters %}
+  <p class="muted">No encounters for this patient.</p>
+  {% else %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>MSH-10</th>
+        <th>Trigger</th>
+        <th>Facility</th>
+        <th>Visit #</th>
+        <th>Class</th>
+        <th>Admit</th>
+        <th>Discharge</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in encounters %}
+      <tr>
+        <td>{{ e.id }}</td>
+        <td>{{ e.message_control_id }}</td>
+        <td>{{ e.trigger_event }}</td>
+        <td>{{ e.sending_facility or "—" }}</td>
+        <td>{{ e.visit_number or "—" }}</td>
+        <td>{{ e.patient_class or "—" }}</td>
+        <td>{{ e.admit_datetime or "—" }}</td>
+        <td>{{ e.discharge_datetime or "—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}
