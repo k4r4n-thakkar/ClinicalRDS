@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;font-size:1rem;">Encounters</h2>
+  {% if not encounters %}
+  <p class="muted">No encounters yet.</p>
+  {% else %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Patient</th>
+        <th>MSH-10</th>
+        <th>Trigger</th>
+        <th>Facility</th>
+        <th>Visit #</th>
+        <th>Class</th>
+        <th>Admit</th>
+        <th>Discharge</th>
+        <th>HL7</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in encounters %}
+      <tr>
+        <td>{{ e.id }}</td>
+        <td>
+          {% if e.patient %}
+          <a class="row-link" href="/patients/{{ e.patient.id }}">{{ e.patient.primary_id }}</a>
+          {% else %}—{% endif %}
+        </td>
+        <td>{{ e.message_control_id }}</td>
+        <td>{{ e.trigger_event }}</td>
+        <td>{{ e.sending_facility or "—" }}</td>
+        <td>{{ e.visit_number or "—" }}</td>
+        <td>{{ e.patient_class or "—" }}</td>
+        <td>{{ e.admit_datetime or "—" }}</td>
+        <td>{{ e.discharge_datetime or "—" }}</td>
+        <td>{{ e.hl7_version }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}
